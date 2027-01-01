@@ -9,12 +9,14 @@ import java.util.*;
 import org.apache.commons.lang3.time.DateUtils;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Timeout;
 import org.ligoj.app.plugin.bt.model.BusinessHours;
 import org.ligoj.bootstrap.AbstractDataGeneratorTest;
 
 /**
- * Test class of {@link ComputationContext}
+ * Test class of {@link ComputationContext}. An endless computation fails instead of blocking the build.
  */
+@Timeout(value = 10, threadMode = Timeout.ThreadMode.SEPARATE_THREAD)
 class ComputationContextTest extends AbstractDataGeneratorTest {
 
 	@Test

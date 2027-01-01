@@ -169,7 +169,8 @@ public class ComputationContext {
 	 * Move the cursors to tomorrow, then the next business time. No updated delta.
 	 */
 	private void moveToTomorrow() {
-		cursor = DateUtils.ceiling(cursor, Calendar.DATE);
+		// Not "DateUtils.ceiling": since commons-lang 3.21, it does not move a date already at midnight
+		cursor = DateUtils.addDays(cursor, 1);
 		cursorBusinessHour = 0;
 		cursorTime = businessHours.getFirst().getStart();
 		moveToNextBusiness();
