@@ -49,7 +49,7 @@ public class BusinessHours extends AbstractPersistable<Integer>
 	private BugTrackerConfiguration configuration;
 
 	@Override
-	public int compareTo(@NotNull final BusinessHours o) {
+	public int compareTo(final BusinessHours o) {
 		return (int) (start - o.start);
 	}
 
